@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mijn VR Game</title>
+  <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+</head>
+<body>
+<a-scene background="color: #87CEEB">
+  <a-plane rotation="-90 0 0" width="30" height="30" color="#62d96b"></a-plane>
+  <a-sky color="#87CEEB"></a-sky>
+
+  <!-- kleurrijke testkamer -->
+  <a-box position="0 1 -5" width="12" height="2" depth="0.3" color="#ff70b5"></a-box>
+  <a-box position="-6 1 0" width="0.3" height="2" depth="12" color="#ffcf4a"></a-box>
+  <a-box position="6 1 0" width="0.3" height="2" depth="12" color="#70d9ff"></a-box>
+
+  <!-- rollers -->
+  <a-cylinder position="-2 1 -3" radius="0.65" height="3"
+    color="#ff4040" animation="property: rotation.z; to: 360; dur: 2500; loop: true; easing: linear"></a-cylinder>
+  <a-cylinder position="2 1 -3" radius="0.65" height="3"
+    color="#ff4040" animation="property: rotation.z; to: -360; dur: 2500; loop: true; easing: linear"></a-cylinder>
+
+  <!-- poppetje: GEEN BENEN -->
+  <a-entity id="player" position="0 0 -1">
+    <a-sphere position="0 1.1 0" radius="0.48" color="#9b63ff"></a-sphere>
+    <a-sphere position="0 1.75 0" radius="0.38" color="#ffccaa"></a-sphere>
+    <a-sphere position="-0.14 1.8 0.32" radius="0.055" color="#222"></a-sphere>
+    <a-sphere position="0.14 1.8 0.32" radius="0.055" color="#222"></a-sphere>
+    <a-box position="-0.65 1.15 0" width="0.8" height="0.16" depth="0.16" color="#ffccaa"></a-box>
+    <a-box position="0.65 1.15 0" width="0.8" height="0.16" depth="0.16" color="#ffccaa"></a-box>
+  </a-entity>
+
+  <!-- camera en VR controllers -->
+  <a-entity position="0 1.6 2">
+    <a-camera></a-camera>
+  </a-entity>
+  <a-entity id="leftHand" hand-controls="hand: left"></a-entity>
+  <a-entity id="rightHand" hand-controls="hand: right"></a-entity>
+</a-scene>
+</body>
+</html>
